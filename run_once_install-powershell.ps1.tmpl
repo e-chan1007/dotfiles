@@ -1,0 +1,13 @@
+if (-not (Get-Command pwsh -ErrorAction SilentlyContinue)) {
+  winget install -e --id Microsoft.PowerShell --silent --accept-package-agreements --accept-source-agreements
+}
+
+if (-not (Get-Command starship -ErrorAction SilentlyContinue)) {
+  winget install -e --id Starship.Starship --silent --accept-package-agreements --accept-source-agreements
+}
+
+try {
+  if ((Get-ExecutionPolicy -Scope CurrentUser) -in 'Undefined', 'Restricted') {
+    Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+  }
+} catch { }
