@@ -2,6 +2,13 @@
 Documents/**
 install-powershell.ps1
 {{ end }}
+
+{{ if not (and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft")) }}
+pipeferry.sh
+{{ end }}
+
 {{ if eq .chezmoi.os "windows" }}
+chsh.sh
+completions.sh
 starship.sh
 {{ end }}
